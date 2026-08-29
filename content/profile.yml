@@ -2,6 +2,7 @@
 # 个人基本信息（首页顶部 + 页脚）
 # 修改后运行 `python build.py` 重新生成网页；所有字段均可直接改。
 # 标注 TODO 的字段需要你补充；不想展示的字段留空或删掉该行。
+# 英文页（/en/）读 *_en 字段，没有的字段自动用中文。
 # =====================================================================
 
 name_zh: 黄允
@@ -10,14 +11,17 @@ title_zh: 博士研究生
 title_en: Ph.D. Student
 affiliation_zh: 南京大学 政府管理学院
 affiliation_en: School of Government, Nanjing University
-photo: assets/img/photo.jpg          # TODO: 放一张 400x500 左右的证件/形象照到该路径
+photo: assets/img/photo.jpg
 
 # 联系方式（公开网页上只放邮箱，不放手机号）
 email: yunhuang@smail.nju.edu.cn
 email_alt: ""                      # 留空则不显示（私人邮箱不公开）
 
-# 站点信息（页脚"源码"链接；留空不显示）
-repo_url: "https://github.com/BruceWong0312/BruceWong0312.github.io"
+# 站点设置
+site_url: "https://brucewong0312.github.io"                                  # 站点地址（中英互链、搜索引擎标注用）
+repo_url: "https://github.com/BruceWong0312/BruceWong0312.github.io"        # 页脚"源码"链接；留空不显示
+english_page: true                 # 是否生成英文版 /en/（false 则只有中文页）
+analytics: busuanzi                # 页脚访问统计：busuanzi（不蒜子，一行脚本）；留空 "" 关闭
 
 # 外部链接：留空或删掉即不显示
 links:
@@ -37,6 +41,18 @@ bio_zh: |
   论文发表于 International Review of Economics & Finance、
   Humanities and Social Sciences Communications 等期刊。
 
+# 英文简介（英文页用；可自行把 "Huang" 改成 he/she 等称呼）
+bio_en: |
+  Yun Huang is a Ph.D. student in Emergency Management at the School of Government,
+  Nanjing University (since 2025), advised by Prof. Haibo Zhang. Huang holds a master's
+  degree in Public Administration (2024) and a bachelor's degree in Finance (2021), both
+  from Huaqiao University. Huang's research focuses on policy diffusion, industrial policy,
+  artificial intelligence and public governance, emergency management, and natural disasters
+  and climate change, evaluating public policies with causal inference (DID, RDD),
+  LLM-based policy text analysis, and machine learning methods such as generalized random
+  forests and double machine learning. Huang's work has appeared in International Review of
+  Economics & Finance and Humanities and Social Sciences Communications.
+
 # 研究兴趣（"喜好的领域"板块，首页以标签或短列表展示）
 interests:
   - 政策扩散与政策创新
@@ -45,3 +61,10 @@ interests:
   - 应急管理
   - 自然灾害与气候变化
   - 环境经济学 / 碳减排政策
+interests_en:
+  - Policy Diffusion & Innovation
+  - Industrial Policy Evaluation
+  - AI & Public Governance
+  - Emergency Management
+  - Natural Disasters & Climate Change
+  - Environmental Economics / Carbon Policy

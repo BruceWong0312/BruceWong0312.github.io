@@ -1,19 +1,27 @@
-# 学术会议 / 论坛：按时间倒序。format 可选：口头汇报 / 海报展示 / 参会 / 评论人
+# 学术会议 / 论坛：按时间倒序。format 可选：口头汇报 / 海报展示 / 获奖论文 / 参会 / 评论人（英文页自动翻译）
+# *_en 字段供英文页使用（event_en / host_en / paper_en / note_en），没有则沿用中文。
 - year: 2025
   format: 海报展示
   event: 第八届清华大学公共管理青年学者论坛
+  event_en: 8th Tsinghua Young Scholars Forum on Public Administration
   host: 清华大学公共管理学院
+  host_en: School of Public Policy and Management, Tsinghua University
   paper: "控制权与多任务代理：环保垂直管理改革如何影响地方政府的低碳发展激励"
+  paper_en: "Control Rights and Multi-task Agency: How the Vertical Management Reform of Environmental Protection Shapes Local Governments' Low-carbon Development Incentives"
 
 - year: 2024
   format: 口头汇报
   event: "The 9th International Conference on The Chinese Economy: Past, Present and Future"
   host: 清华大学社会科学学院经济学研究所
+  host_en: Institute of Economics, School of Social Sciences, Tsinghua University
   paper: "Research on the Incentive Portfolio of Carbon Reduction Pilot City Policies in China: A Quasi-natural Experiment Based on a Dual Pilot"
 
 - year: 2024
   format: 获奖论文
   event: 福建省社科界 2024 年学术年会"两岸融合发展与福建政务效能提升"论坛
+  event_en: '2024 Annual Academic Conference of Fujian Social Sciences Federation, Forum on "Cross-Strait Integrated Development and Government Efficiency in Fujian"'
   host: 福建省社科联
+  host_en: Fujian Federation of Social Sciences
   paper: ""                                   # TODO: 补论文题目
   note: 优秀论文一等奖
+  note_en: First Prize, Outstanding Paper

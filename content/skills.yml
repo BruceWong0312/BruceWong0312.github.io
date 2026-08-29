@@ -1,20 +1,31 @@
-# 专业能力：按类别分组，每组一行标签。
+# 专业能力：按类别分组，每组一行标签。name_en / items_en 供英文页使用，没有则沿用中文。
 groups:
   - name: 研究方法
+    name_en: Research Methods
     items: [因果推断（DID / RDD / 事件研究）, 双重机器学习, 广义随机森林（GRF）, 政策学习（Policy Learning）, 基于大语言模型的政策文本分析]
+    items_en: [Causal inference (DID / RDD / event study), Double machine learning, Generalized random forests (GRF), Policy learning, LLM-based policy text analysis]
   - name: 编程与软件
+    name_en: Programming & Software
     items: [Stata, R, Python, LaTeX]
   - name: 语言
+    name_en: Languages
     items: [普通话（母语）, 粤语（母语）, 英语（熟练）]
+    items_en: [Mandarin (native), Cantonese (native), English (proficient)]
 
-# 学术培训（暑期学校 / 研讨班），按时间倒序
+# 学术培训（暑期学校 / 研讨班），按时间倒序。name_en / note_en 供英文页使用。
 training:
   - year: 2025
     name: 中国社会科学院大学"第八届香樟青苗计划"
+    name_en: 'University of Chinese Academy of Social Sciences, 8th "Xiangzhang Qingmiao" Young Scholars Program'
     note: 结业证书
+    note_en: Certificate of completion
   - year: 2024
     name: 上海对外经贸大学"应用微观计量经济学"研究生暑期学校（YES）
+    name_en: 'Shanghai University of International Business and Economics, Graduate Summer School in "Applied Microeconometrics" (YES)'
     note: 结业证书
+    note_en: Certificate of completion
   - year: 2022
     name: 清华大学交叉学科研究能力提升计划"大数据与因果推断研讨班"
+    name_en: 'Tsinghua University Interdisciplinary Research Capacity Program, "Big Data and Causal Inference" Workshop'
     note: 结业证书
+    note_en: Certificate of completion

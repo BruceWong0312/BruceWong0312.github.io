@@ -80,9 +80,10 @@ img { max-width: 100%; height: auto; display: block; }
   font-size: 34px; font-weight: 600; letter-spacing: .06em;
   line-height: 1.2; margin: 0 0 10px;
 }
-.name-en { display: block; font-size: 16px; font-weight: 400; letter-spacing: .12em; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); text-transform: uppercase; }
+.name-sub { display: block; font-size: 16px; font-weight: 400; letter-spacing: .12em; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); text-transform: uppercase; }
+[lang="en"] .name-sub { text-transform: none; letter-spacing: .3em; font-size: 17px; }
 .role { margin: 0 0 2px; font-size: 17px; }
-.role-en { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.role-sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .contact { margin: 0 0 8px; font-size: 15px; }
 .links { margin: 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .links a { position: relative; }
@@ -160,6 +161,29 @@ a.pub-title:hover { color: var(--link); }
 /* 能力 */
 .skill-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 0; padding: 6px 0; }
 .skill-row .label { flex: 0 0 118px; margin-right: 0; }
+[lang="en"] .skill-row .label { flex-basis: 175px; }
+[lang="en"] .timeline li { grid-template-columns: 132px 1fr; }
+
+/* 语言切换（导航最右） */
+.nav-lang { border-left: 1px solid var(--rule); padding-left: 16px; }
+.nav-lang a { color: var(--link); }
+
+/* 论文摘要折叠：按钮做成与 [PDF] 同款的小链接 */
+.pub-abs-btn {
+  background: none; border: 0; padding: 0; margin-right: 8px;
+  font: inherit; font-size: 13px; color: var(--link); cursor: pointer;
+}
+.pub-abs-btn:hover, .pub-abs-btn:focus-visible { color: var(--link-hover); text-decoration: underline; }
+.pub-abs-btn.is-open { color: var(--muted); }
+.pub-abstract {
+  margin: 8px 0 2px; padding: 8px 14px;
+  border-left: 2px solid var(--rule);
+  font-size: 14px; line-height: 1.7; color: var(--tag-text);
+}
+.pub-abstract[hidden] { display: none; }
+
+/* 访问计数：默认隐藏，不蒜子脚本加载成功后自行显示；加载失败则页面无痕迹 */
+.visits { display: none; }
 
 /* 页脚 */
 .foot {

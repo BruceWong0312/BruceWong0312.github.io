@@ -1,29 +1,39 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{ ui.html_lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ p.name_zh }} {{ p.name_en }} · {{ p.affiliation_zh }}</title>
-<meta name="description" content="{{ p.name_zh }}（{{ p.name_en }}），{{ p.affiliation_zh }}{{ p.title_zh }}。研究兴趣：{{ p.interests | join('、') }}。">
-<meta property="og:title" content="{{ p.name_zh }} · {{ p.name_en }}">
-<meta property="og:description" content="{{ p.affiliation_zh }}{{ p.title_zh }}">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ p.name_en }}">
+<meta property="og:title" content="{{ name_main }} · {{ name_sub }}">
+<meta property="og:description" content="{{ role_main }}">
 <meta property="og:type" content="profile">
+{% if site_url %}
+<link rel="canonical" href="{{ site_url }}/{{ ui.out_dir ~ '/' if ui.out_dir else '' }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ site_url }}/">
+<link rel="alternate" hreflang="en" href="{{ site_url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}/">
+{% endif %}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4e89'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3E黄%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="{{ base }}assets/css/style.css">
 </head>
 <body>
 
-<nav class="nav" aria-label="页内导航">
+<nav class="nav" aria-label="{{ 'Site navigation' if lang == 'en' else '页内导航' }}">
   <div class="wrap nav-inner">
-    <a class="nav-name" href="#top">{{ p.name_zh }}</a>
+    <a class="nav-name" href="#top">{{ name_main }}</a>
     <ul class="nav-links">
-      <li><a href="#about">简介</a></li>
-      {% if education is nonempty %}<li><a href="#education">教育</a></li>{% endif %}
-      {% if published is nonempty or working is nonempty or in_progress is nonempty %}<li><a href="#publications">论文</a></li>{% endif %}
-      {% if talks is nonempty %}<li><a href="#talks">会议</a></li>{% endif %}
-      {% if project_groups is nonempty %}<li><a href="#projects">项目</a></li>{% endif %}
-      {% if skill_groups is nonempty %}<li><a href="#skills">能力</a></li>{% endif %}
-      {% if p.links.cv %}<li><a href="{{ p.links.cv }}" target="_blank" rel="noopener">CV</a></li>{% endif %}
+      <li><a href="#about">{{ ui.nav.about }}</a></li>
+      {% if education is nonempty %}<li><a href="#education">{{ ui.nav.education }}</a></li>{% endif %}
+      {% if published is nonempty or working is nonempty or in_progress is nonempty %}<li><a href="#publications">{{ ui.nav.publications }}</a></li>{% endif %}
+      {% if talks is nonempty %}<li><a href="#talks">{{ ui.nav.talks }}</a></li>{% endif %}
+      {% if project_groups is nonempty %}<li><a href="#projects">{{ ui.nav.projects }}</a></li>{% endif %}
+      {% if skill_groups is nonempty %}<li><a href="#skills">{{ ui.nav.skills }}</a></li>{% endif %}
+      {% if p.links.cv %}<li><a href="{{ base }}{{ p.links.cv }}" target="_blank" rel="noopener">{{ ui.nav.cv }}</a></li>{% endif %}
+      {% if p.english_page is not defined or p.english_page %}
+      <li class="nav-lang"><a href="{{ ui.switch_href }}" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}">{{ ui.switch_label }}</a></li>
+      {% endif %}
     </ul>
   </div>
 </nav>
@@ -33,16 +43,16 @@
   <!-- ===== 1. Header ===== -->
   <header class="hero">
     <div class="hero-text">
-      <h1 class="name">{{ p.name_zh }}<span class="name-en">{{ p.name_en }}</span></h1>
-      <p class="role">{{ p.title_zh }} · {{ p.affiliation_zh }}</p>
-      <p class="role-en">{{ p.title_en }}, {{ p.affiliation_en }}</p>
+      <h1 class="name">{{ name_main }}<span class="name-sub">{{ name_sub }}</span></h1>
+      <p class="role">{{ role_main }}</p>
+      <p class="role-sub">{{ role_sub }}</p>
       <p class="contact">
         <a href="mailto:{{ p.email }}">{{ p.email }}</a>
         {% if p.email_alt %}<span class="sep">·</span><a href="mailto:{{ p.email_alt }}">{{ p.email_alt }}</a>{% endif %}
       </p>
       {% if p.links %}
       <p class="links">
-        {% if p.links.cv %}<a href="{{ p.links.cv }}" target="_blank" rel="noopener">CV</a>{% endif %}
+        {% if p.links.cv %}<a href="{{ base }}{{ p.links.cv }}" target="_blank" rel="noopener">CV</a>{% endif %}
         {% if p.links.google_scholar %}<a href="{{ p.links.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
         {% if p.links.orcid %}<a href="{{ p.links.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
         {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
@@ -51,21 +61,21 @@
       {% endif %}
     </div>
     <figure class="hero-photo{% if p.photo_is_placeholder %} is-placeholder{% endif %}">
-      <img src="{{ p.photo }}" alt="{{ p.name_zh }}的照片" width="160" height="200">
+      <img src="{{ base }}{{ p.photo }}" alt="{{ ui.photo_alt.format(name=name_main) }}" width="160" height="200">
     </figure>
   </header>
 
   <!-- ===== 2. 简介 + 研究兴趣 ===== -->
   <section id="about" class="section">
-    <h2><span class="zh">简介</span><span class="en">About</span></h2>
-    {% for para in (p.bio_zh or '').strip().split('\n\n') if para.strip() %}
-    <p class="bio">{{ para | replace('\n', '') }}</p>
+    <h2><span class="zh">{{ ui.sections.about[0] }}</span><span class="en">{{ ui.sections.about[1] }}</span></h2>
+    {% for para in (bio or '').strip().split('\n\n') if para.strip() %}
+    <p class="bio">{{ para | replace('\n', ' ' if lang == 'en' else '') }}</p>
     {% endfor %}
-    {% if p.interests is nonempty %}
+    {% if interests is nonempty %}
     <div class="interests">
-      <span class="label">研究兴趣</span>
+      <span class="label">{{ ui.interests }}</span>
       <ul class="tags">
-        {% for it in p.interests %}<li>{{ it }}</li>{% endfor %}
+        {% for it in interests %}<li>{{ it }}</li>{% endfor %}
       </ul>
     </div>
     {% endif %}
@@ -74,14 +84,18 @@
   <!-- ===== 3. 教育经历 ===== -->
   {% if education is nonempty %}
   <section id="education" class="section">
-    <h2><span class="zh">教育经历</span><span class="en">Education</span></h2>
+    <h2><span class="zh">{{ ui.sections.education[0] }}</span><span class="en">{{ ui.sections.education[1] }}</span></h2>
     <ul class="timeline">
       {% for e in education %}
       <li>
-        <span class="when">{{ e.period }}</span>
+        <span class="when">{{ t(e, 'period') }}</span>
         <span class="what">
-          <strong>{{ e.school }}</strong>，{{ e.major }}{{ e.degree }}
-          {% if e.note %}<br><span class="note">{{ e.note }}</span>{% endif %}
+          {% if lang == 'en' %}
+          <strong>{{ t(e, 'school') }}</strong>, {{ t(e, 'degree') }}{% if t(e, 'major') %} in {{ t(e, 'major') }}{% endif %}
+          {% else %}
+          <strong>{{ t(e, 'school') }}</strong>，{{ t(e, 'major') }}{{ t(e, 'degree') }}
+          {% endif %}
+          {% if t(e, 'note') %}<br><span class="note">{{ t(e, 'note') }}</span>{% endif %}
         </span>
       </li>
       {% endfor %}
@@ -92,61 +106,64 @@
   <!-- ===== 4. 论文 ===== -->
   {% if published is nonempty or working is nonempty or in_progress is nonempty %}
   <section id="publications" class="section">
-    <h2><span class="zh">论文</span><span class="en">Publications</span></h2>
-    <p class="pub-note">加粗为本人。</p>
+    <h2><span class="zh">{{ ui.sections.publications[0] }}</span><span class="en">{{ ui.sections.publications[1] }}</span></h2>
+    <p class="pub-note">{{ ui.pub_note }}</p>
 
-    {% macro pub_links(item) %}
+    {% macro pub_links(item, id) %}
       {% set ls = (item.links or []) | list %}
       {% if item.doi %}{% set ls = ls + [{'label': 'DOI', 'url': item.doi}] %}{% endif %}
-      {% if ls %}
+      {% set abs = t(item, 'abstract') %}
+      {% if ls or abs %}
       <span class="pub-links">
         {% for l in ls %}<a href="{{ l.url }}" target="_blank" rel="noopener">[{{ l.label }}]</a>{% endfor %}
+        {% if abs %}<button type="button" class="pub-abs-btn" data-toggle="{{ id }}" aria-expanded="false" aria-controls="{{ id }}">[{{ ui.abstract }}]</button>{% endif %}
       </span>
       {% endif %}
+      {% if abs %}<div id="{{ id }}" class="pub-abstract" hidden>{{ abs }}</div>{% endif %}
     {% endmacro %}
 
     {% macro pub_title(item) %}
       {% set first = (item.links or []) | first %}
       {% set href = first.url if first else (item.doi or '') %}
-      {% if href %}<a class="pub-title" href="{{ href }}" target="_blank" rel="noopener">{{ item.title }}</a>
-      {% else %}<span class="pub-title">{{ item.title }}</span>{% endif %}
+      {% if href %}<a class="pub-title" href="{{ href }}" target="_blank" rel="noopener">{{ t(item, 'title') }}</a>
+      {% else %}<span class="pub-title">{{ t(item, 'title') }}</span>{% endif %}
     {% endmacro %}
 
     {% if published is nonempty %}
-    <h3>已发表</h3>
+    <h3>{{ ui.published }}</h3>
     <ol class="pubs">
       {% for item in published %}
       <li>
         {{ pub_title(item) }}
-        <span class="pub-authors">{{ item.authors | bold }}</span>
-        <span class="pub-venue"><em>{{ item.journal }}</em>{% if item.year %}, {{ item.year }}{% endif %}{% if item.volume %}, {{ item.volume }}{% endif %}.</span>
-        {% if item.note %}<span class="pub-extra">{{ item.note }}</span>{% endif %}
-        {{ pub_links(item) }}
+        <span class="pub-authors">{{ t(item, 'authors') | bold }}</span>
+        <span class="pub-venue"><em>{{ t(item, 'journal') }}</em>{% if item.year %}, {{ item.year }}{% endif %}{% if item.volume %}, {{ item.volume }}{% endif %}.</span>
+        {% if t(item, 'note') %}<span class="pub-extra">{{ t(item, 'note') }}</span>{% endif %}
+        {{ pub_links(item, 'abs-pub-' ~ loop.index) }}
       </li>
       {% endfor %}
     </ol>
     {% endif %}
 
     {% if working is nonempty %}
-    <h3>工作论文</h3>
+    <h3>{{ ui.working }}</h3>
     <ol class="pubs">
       {% for item in working %}
       <li>
         {{ pub_title(item) }}
-        <span class="pub-authors">{{ item.authors | bold }}</span>
-        <span class="pub-venue">{{ item.status or '工作论文' }}{% if item.year %}, {{ item.year }}{% endif %}.</span>
-        {% if item.note %}<span class="pub-extra">{{ item.note }}</span>{% endif %}
-        {{ pub_links(item) }}
+        <span class="pub-authors">{{ t(item, 'authors') | bold }}</span>
+        <span class="pub-venue">{{ t(item, 'status') or ui.default_status }}{% if item.year %}, {{ item.year }}{% endif %}.</span>
+        {% if t(item, 'note') %}<span class="pub-extra">{{ t(item, 'note') }}</span>{% endif %}
+        {{ pub_links(item, 'abs-wp-' ~ loop.index) }}
       </li>
       {% endfor %}
     </ol>
     {% endif %}
 
     {% if in_progress is nonempty %}
-    <h3>在研</h3>
+    <h3>{{ ui.in_progress }}</h3>
     <ul class="pubs pubs-plain">
       {% for item in in_progress %}
-      <li><span class="pub-title">{{ item.title }}</span>{% if item.note %} <span class="pub-extra">{{ item.note }}</span>{% endif %}</li>
+      <li><span class="pub-title">{{ t(item, 'title') }}</span>{% if t(item, 'note') %} <span class="pub-extra">{{ t(item, 'note') }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
     {% endif %}
@@ -156,16 +173,16 @@
   <!-- ===== 5. 学术会议 ===== -->
   {% if talks is nonempty %}
   <section id="talks" class="section">
-    <h2><span class="zh">学术会议</span><span class="en">Talks</span></h2>
+    <h2><span class="zh">{{ ui.sections.talks[0] }}</span><span class="en">{{ ui.sections.talks[1] }}</span></h2>
     <ul class="timeline">
-      {% for t in talks %}
+      {% for tk in talks %}
       <li>
-        <span class="when">{{ t.year or '—' }}</span>
+        <span class="when">{{ tk.year or '—' }}</span>
         <span class="what">
-          {% if t.format %}<span class="badge">{{ t.format }}</span>{% endif %}
-          <strong>{{ t.event }}</strong>{% if t.host %}<span class="muted">（{{ t.host }}）</span>{% endif %}
-          {% if t.paper %}<br><span class="note">{{ t.paper }}</span>{% endif %}
-          {% if t.note %}<br><span class="note">{{ t.note }}</span>{% endif %}
+          {% if t(tk, 'format') %}<span class="badge">{{ t(tk, 'format') }}</span>{% endif %}
+          <strong>{{ t(tk, 'event') }}</strong>{% if t(tk, 'host') %}<span class="muted">{{ '（' if lang == 'zh' else ' (' }}{{ t(tk, 'host') }}{{ '）' if lang == 'zh' else ')' }}</span>{% endif %}
+          {% if t(tk, 'paper') %}<br><span class="note">{{ t(tk, 'paper') }}</span>{% endif %}
+          {% if t(tk, 'note') %}<br><span class="note">{{ t(tk, 'note') }}</span>{% endif %}
         </span>
       </li>
       {% endfor %}
@@ -176,16 +193,16 @@
   <!-- ===== 6. 项目与学术服务 ===== -->
   {% if project_groups is nonempty %}
   <section id="projects" class="section">
-    <h2><span class="zh">项目与学术服务</span><span class="en">Projects &amp; Service</span></h2>
+    <h2><span class="zh">{{ ui.sections.projects[0] }}</span><span class="en">{{ ui.sections.projects[1] }}</span></h2>
     {% for g in project_groups %}
     <h3>{{ g.label }}</h3>
     <ul class="timeline">
       {% for pr in g["items"] %}
       <li>
-        <span class="when">{{ pr.period }}</span>
+        <span class="when">{{ t(pr, 'period') }}</span>
         <span class="what">
-          <strong>{{ pr.org }}</strong>{% if pr.role %}<span class="muted"> · {{ pr.role }}</span>{% endif %}
-          {% if pr.desc %}<br><span class="note">{{ pr.desc }}</span>{% endif %}
+          <strong>{{ t(pr, 'org') }}</strong>{% if t(pr, 'role') %}<span class="muted"> · {{ t(pr, 'role') }}</span>{% endif %}
+          {% if t(pr, 'desc') %}<br><span class="note">{{ t(pr, 'desc') }}</span>{% endif %}
         </span>
       </li>
       {% endfor %}
@@ -197,20 +214,20 @@
   <!-- ===== 7. 专业能力 + 学术培训 ===== -->
   {% if skill_groups is nonempty or training is nonempty %}
   <section id="skills" class="section">
-    <h2><span class="zh">专业能力</span><span class="en">Skills</span></h2>
+    <h2><span class="zh">{{ ui.sections.skills[0] }}</span><span class="en">{{ ui.sections.skills[1] }}</span></h2>
     {% for g in skill_groups %}
     <div class="skill-row">
-      <span class="label">{{ g.name }}</span>
-      <ul class="tags">{% for it in g["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
+      <span class="label">{{ t(g, 'name') }}</span>
+      <ul class="tags">{% for it in t(g, 'items') %}<li>{{ it }}</li>{% endfor %}</ul>
     </div>
     {% endfor %}
     {% if training is nonempty %}
-    <h3>学术培训</h3>
+    <h3>{{ ui.training }}</h3>
     <ul class="timeline">
       {% for tr in training %}
       <li>
         <span class="when">{{ tr.year }}</span>
-        <span class="what">{{ tr.name }}{% if tr.note %}<span class="muted"> · {{ tr.note }}</span>{% endif %}</span>
+        <span class="what">{{ t(tr, 'name') }}{% if t(tr, 'note') %}<span class="muted"> · {{ t(tr, 'note') }}</span>{% endif %}</span>
       </li>
       {% endfor %}
     </ul>
@@ -221,11 +238,31 @@
 </main>
 
 <footer class="wrap foot">
-  <span>© {{ year }} {{ p.name_zh }}</span>
+  <span>© {{ year }} {{ name_main }}</span>
   <span class="sep">·</span>
-  <span>最后更新 {{ build_date }}</span>
-  {% if p.repo_url %}<span class="sep">·</span><a href="{{ p.repo_url }}" target="_blank" rel="noopener">源码</a>{% endif %}
+  <span>{{ ui.updated }} {{ build_date }}</span>
+  {% if p.repo_url %}<span class="sep">·</span><a href="{{ p.repo_url }}" target="_blank" rel="noopener">{{ ui.source }}</a>{% endif %}
+  {% if analytics == 'busuanzi' %}
+  <span id="busuanzi_container_site_pv" class="visits"><span class="sep">·</span>{{ ui.visits }} <span id="busuanzi_value_site_pv"></span></span>
+  <span id="busuanzi_container_site_uv" class="visits"><span class="sep">·</span>{{ ui.visitors }} <span id="busuanzi_value_site_uv"></span></span>
+  {% endif %}
 </footer>
 
+{% if analytics == 'busuanzi' %}
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+{% endif %}
+<script>
+/* 摘要折叠：点击 [摘要]/[Abstract] 展开或收起，无依赖 */
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-toggle]');
+  if (!btn) return;
+  var box = document.getElementById(btn.getAttribute('data-toggle'));
+  if (!box) return;
+  var open = box.hasAttribute('hidden');
+  if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.classList.toggle('is-open', open);
+});
+</script>
 </body>
 </html>

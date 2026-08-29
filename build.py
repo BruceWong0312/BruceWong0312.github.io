@@ -1,11 +1,15 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-build.py — 把 content/*.yml 渲染成 docs/index.html
+build.py — 把 content/*.yml 渲染成 docs/index.html（中文）和 docs/en/index.html（英文）
 
 用法：
     python build.py            # 渲染到 docs/
     python build.py --check    # 只校验 YAML，不渲染
+
+规则：
+- 同一套 YAML 渲染两种语言；英文页优先读 `字段_en`，没有就回落到中文字段。
+- profile.yml 里 english_page: false 可关闭英文页；analytics: "" 可关闭访问统计。
 
 依赖：PyYAML、Jinja2（conda base 已自带）
 """
@@ -35,14 +39,84 @@ CONTENT_FILES = {
     "skills": "skills.yml",
 }
 
-# 项目类型 → 页面上的分组标题与顺序
-PROJECT_TYPES = [
-    ("research", "科研项目"),
-    ("service", "学术服务"),
-    ("teaching", "教学助教"),
-    ("survey", "调查实践"),
-    ("other", "其他"),
-]
+# 项目类型的显示顺序（标签文字见下面 UI）
+PROJECT_ORDER = ["research", "service", "teaching", "survey", "other"]
+
+# ---------------------------------------------------------------------
+# 界面文字（板块标题、导航、页脚等）。内容本身在 content/*.yml，这里只是"壳"。
+# ---------------------------------------------------------------------
+UI = {
+    "zh": {
+        "html_lang": "zh-CN",
+        "out_dir": "",              # docs/
+        "base": "",                 # 资源相对路径前缀
+        "switch_label": "English",
+        "switch_href": "en/",
+        "nav": {"about": "简介", "education": "教育", "publications": "论文",
+                "talks": "会议", "projects": "项目", "skills": "能力", "cv": "CV"},
+        "sections": {               # 主标题 / 副标题
+            "about": ("简介", "About"),
+            "education": ("教育经历", "Education"),
+            "publications": ("论文", "Publications"),
+            "talks": ("学术会议", "Talks"),
+            "projects": ("项目与学术服务", "Projects & Service"),
+            "skills": ("专业能力", "Skills"),
+        },
+        "interests": "研究兴趣",
+        "pub_note": "加粗为本人。",
+        "published": "已发表",
+        "working": "工作论文",
+        "in_progress": "在研",
+        "default_status": "工作论文",
+        "abstract": "摘要",
+        "training": "学术培训",
+        "photo_alt": "{name}的照片",
+        "updated": "最后更新",
+        "source": "源码",
+        "visits": "访问量",
+        "visitors": "访客",
+        "project_types": {"research": "科研项目", "service": "学术服务", "teaching": "教学助教",
+                          "survey": "调查实践", "other": "其他"},
+        "formats": {},              # 中文原样显示
+        "present": "至今",
+    },
+    "en": {
+        "html_lang": "en",
+        "out_dir": "en",            # docs/en/
+        "base": "../",
+        "switch_label": "中文",
+        "switch_href": "../",
+        "nav": {"about": "About", "education": "Education", "publications": "Publications",
+                "talks": "Talks", "projects": "Projects", "skills": "Skills", "cv": "CV"},
+        "sections": {
+            "about": ("About", "简介"),
+            "education": ("Education", "教育经历"),
+            "publications": ("Publications", "论文"),
+            "talks": ("Talks", "学术会议"),
+            "projects": ("Projects & Service", "项目与学术服务"),
+            "skills": ("Skills", "专业能力"),
+        },
+        "interests": "Research Interests",
+        "pub_note": "Bold indicates the author.",
+        "published": "Published",
+        "working": "Working Papers",
+        "in_progress": "In Progress",
+        "default_status": "Working paper",
+        "abstract": "Abstract",
+        "training": "Training",
+        "photo_alt": "Photo of {name}",
+        "updated": "Last updated",
+        "source": "Source",
+        "visits": "Visits",
+        "visitors": "Visitors",
+        "project_types": {"research": "Research Projects", "service": "Academic Service",
+                          "teaching": "Teaching Assistant", "survey": "Fieldwork & Surveys",
+                          "other": "Other"},
+        "formats": {"口头汇报": "Oral presentation", "海报展示": "Poster", "获奖论文": "Award-winning paper",
+                    "参会": "Attendee", "评论人": "Discussant", "主持": "Chair"},
+        "present": "present",
+    },
+}
 
 
 def beijing_today() -> str:
@@ -82,16 +156,103 @@ def nonempty(value) -> bool:
     return len(value) > 0
 
 
-def group_projects(items):
-    """按 type 分组，保持 PROJECT_TYPES 顺序；未知 type 归入"其他"。"""
-    known = {k for k, _ in PROJECT_TYPES}
+def make_translator(lang: str):
+    """返回 t(obj, key)：英文页优先取 key_en，缺失时回落到 key；并处理"至今"/会议形式的自动翻译。"""
+    ui = UI[lang]
+
+    def t(obj, key, default=""):
+        if not obj:
+            return default
+        if lang != "zh":
+            v = obj.get(f"{key}_{lang}")
+            if nonempty(v):
+                return v
+        v = obj.get(key)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            return default
+        if lang != "zh" and isinstance(v, str):
+            if key == "period":
+                v = v.replace("至今", ui["present"])
+            elif key == "format":
+                v = ui["formats"].get(v, v)
+        return v
+    return t
+
+
+def group_projects(items, ui):
+    """按 type 分组，保持 PROJECT_ORDER 顺序；未知 type 归入"其他"。"""
     groups = []
-    for key, label in PROJECT_TYPES:
-        rows = [p for p in (items or []) if (p.get("type") or "other") == key
-                or (key == "other" and (p.get("type") or "other") not in known)]
+    for key in PROJECT_ORDER:
+        rows = [p for p in (items or [])
+                if (p.get("type") or "other") == key
+                or (key == "other" and (p.get("type") or "other") not in PROJECT_ORDER)]
         if rows:
-            groups.append({"key": key, "label": label, "items": rows})
+            groups.append({"key": key, "label": ui["project_types"][key], "items": rows})
     return groups
+
+
+def render_one(env, data, lang: str, build_date: str) -> Path:
+    ui = UI[lang]
+    t = make_translator(lang)
+    profile = dict(data["profile"] or {})
+    pubs = data["publications"] or {}
+
+    # ---- 姓名 / 身份：主语言在前，另一语言做副标题 ----
+    if lang == "zh":
+        name_main, name_sub = profile.get("name_zh", ""), profile.get("name_en", "")
+        role_main = f'{profile.get("title_zh", "")} · {profile.get("affiliation_zh", "")}'
+        role_sub = f'{profile.get("title_en", "")}, {profile.get("affiliation_en", "")}'
+        interests = profile.get("interests") or []
+        page_title = f'{profile.get("name_zh", "")} {profile.get("name_en", "")} · {profile.get("affiliation_zh", "")}'
+        description = (f'{profile.get("name_zh", "")}（{profile.get("name_en", "")}），'
+                       f'{profile.get("affiliation_zh", "")}{profile.get("title_zh", "")}。'
+                       f'研究兴趣：{"、".join(interests)}。')
+    else:
+        name_main, name_sub = profile.get("name_en", ""), profile.get("name_zh", "")
+        role_main = f'{profile.get("title_en", "")}, {profile.get("affiliation_en", "")}'
+        role_sub = f'{profile.get("title_zh", "")} · {profile.get("affiliation_zh", "")}'
+        interests = profile.get("interests_en") or profile.get("interests") or []
+        page_title = f'{profile.get("name_en", "")} · {profile.get("affiliation_en", "")}'
+        description = (f'{profile.get("name_en", "")}, {profile.get("title_en", "")}, '
+                       f'{profile.get("affiliation_en", "")}. Research interests: {", ".join(interests)}.')
+
+    bio = t(profile, "bio_zh") if lang == "zh" else (profile.get("bio_en") or profile.get("bio_zh") or "")
+    site_url = (profile.get("site_url") or "").rstrip("/")
+
+    ctx = {
+        "lang": lang,
+        "ui": ui,
+        "t": t,
+        "base": ui["base"],
+        "p": profile,
+        "name_main": name_main,
+        "name_sub": name_sub,
+        "role_main": role_main,
+        "role_sub": role_sub,
+        "bio": bio,
+        "interests": interests,
+        "page_title": page_title,
+        "description": description,
+        "site_url": site_url,
+        "education": data["education"] or [],
+        "published": pubs.get("published") or [],
+        "working": pubs.get("working") or [],
+        "in_progress": pubs.get("in_progress") or [],
+        "talks": data["talks"] or [],
+        "project_groups": group_projects(data["projects"], ui),
+        "skill_groups": (data["skills"] or {}).get("groups") or [],
+        "training": (data["skills"] or {}).get("training") or [],
+        "analytics": (profile.get("analytics") or "").strip().lower(),
+        "build_date": build_date,
+        "year": build_date[:4],
+    }
+
+    html = env.get_template("index.html.j2").render(**ctx)
+    out_dir = DOCS / ui["out_dir"] if ui["out_dir"] else DOCS
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / "index.html"
+    out.write_text(html, encoding="utf-8", newline="\n")
+    return out
 
 
 def build(check_only: bool = False) -> None:
@@ -106,28 +267,14 @@ def build(check_only: bool = False) -> None:
     if not photo or not (ROOT / photo).exists():
         profile["photo"] = "assets/img/photo-placeholder.svg"
         profile["photo_is_placeholder"] = True
-    # 链接：去掉空值
+    # 链接：去掉空值；CV 文件不存在则不显示
     links = profile.get("links") or {}
     profile["links"] = {k: v for k, v in links.items() if nonempty(v)}
     cv = profile["links"].get("cv")
     if cv and not (ROOT / cv).exists():
         print(f"[提示] CV 文件不存在：{cv}，导航中的 CV 链接暂不显示。")
         profile["links"].pop("cv")
-
-    pubs = data["publications"] or {}
-    ctx = {
-        "p": profile,
-        "education": data["education"] or [],
-        "published": pubs.get("published") or [],
-        "working": pubs.get("working") or [],
-        "in_progress": pubs.get("in_progress") or [],
-        "talks": data["talks"] or [],
-        "project_groups": group_projects(data["projects"]),
-        "skill_groups": (data["skills"] or {}).get("groups") or [],
-        "training": (data["skills"] or {}).get("training") or [],
-        "build_date": beijing_today(),
-        "year": beijing_today()[:4],
-    }
+    data["profile"] = profile
 
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES)),
@@ -138,11 +285,14 @@ def build(check_only: bool = False) -> None:
     env.filters["bold"] = bold_self
     env.tests["nonempty"] = nonempty
 
-    html = env.get_template("index.html.j2").render(**ctx)
+    build_date = beijing_today()
+    langs = ["zh"] + (["en"] if profile.get("english_page", True) else [])
+    outputs = [render_one(env, data, lang, build_date) for lang in langs]
 
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    if not profile.get("english_page", True) and (DOCS / "en").exists():
+        shutil.rmtree(DOCS / "en")
 
     # 复制静态资源（排除 private 目录）
     shutil.copytree(
@@ -150,9 +300,9 @@ def build(check_only: bool = False) -> None:
         ignore=shutil.ignore_patterns("private", "*.psd", "Thumbs.db"),
     )
 
-    size_kb = (DOCS / "index.html").stat().st_size / 1024
-    print(f"已生成 docs/index.html（{size_kb:.1f} KB），构建日期 {ctx['build_date']}。")
-    print("本地预览：python -m http.server -d docs 8000  →  http://localhost:8000")
+    for out in outputs:
+        print(f"已生成 {out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1024:.1f} KB）")
+    print(f"构建日期 {build_date}。本地预览：python -m http.server -d docs 8000  →  http://localhost:8000")
 
 
 if __name__ == "__main__":

@@ -23,3 +23,13 @@ node_modules/
 *.log
 .tmp/
 个人照片*.png
+
+# ---- 开发过程文档：本地保留，不进入公开仓库 ----
+CLAUDE.md
+PLAN.md
+TODO.md
+CHANGELOG.md
+research/
+
+# ---- 工具缓存 ----
+.statamcp/

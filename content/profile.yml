@@ -33,8 +33,8 @@ links:
 
 # 个人简介（首页第一段，第三人称、3-5 句，参考何国俊/王绍达的写法）
 bio_zh: |
-  黄允，南京大学政府管理学院应急管理专业博士研究生（2025 年入学），师从张海波教授；
-  硕士毕业于华侨大学行政管理专业（2024），本科毕业于华侨大学金融专业（2021）。
+  黄允，南京大学政府管理学院应急管理专业博士研究生（2025 年入学），师从张海波教授。
+  本科毕业于华侨大学经济与金融学院金融学专业（2021 年），硕士毕业于华侨大学政治与公共管理学院行政管理专业（2024 年），师从周碧华教授。
   研究兴趣集中在政策扩散、产业政策、人工智能与公共治理、应急管理、自然灾害与气候变化，
   主要采用因果推断（DID、RDD 等）、基于大语言模型的政策文本分析以及机器学习方法
   （广义随机森林、双重机器学习）开展公共政策评估研究。
@@ -44,9 +44,10 @@ bio_zh: |
 # 英文简介（英文页用；可自行把 "Huang" 改成 he/she 等称呼）
 bio_en: |
   Yun Huang is a Ph.D. student in Emergency Management at the School of Government,
-  Nanjing University (since 2025), advised by Prof. Haibo Zhang. Huang holds a master's
-  degree in Public Administration (2024) and a bachelor's degree in Finance (2021), both
-  from Huaqiao University. Huang's research focuses on policy diffusion, industrial policy,
+  Nanjing University (since 2025), advised by Prof. Haibo Zhang. At Huaqiao University, Huang earned
+  a bachelor's degree in Finance from the School of Economics and Finance in 2021 and
+  a master's degree in Public Administration from the School of Political Science and
+  Public Administration in 2024 under the supervision of Prof. Bihua Zhou. Huang's research focuses on policy diffusion, industrial policy,
   artificial intelligence and public governance, emergency management, and natural disasters
   and climate change, evaluating public policies with causal inference (DID, RDD),
   LLM-based policy text analysis, and machine learning methods such as generalized random

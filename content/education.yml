@@ -1,8 +1,8 @@
 # 教育经历：按时间倒序。period 用 "起–止"，在读写 "至今"（英文页自动变成 present）。
 # *_en 字段供英文页使用；英文页写法为 "学校, 学位 in 专业"。
 - period: 2025 – 至今
-  degree: 博士研究生
-  degree_en: Ph.D. Student
+  degree: 博士候选人
+  degree_en: Ph.D. Candidate
   major: 应急管理
   major_en: Emergency Management
   school: 南京大学 政府管理学院

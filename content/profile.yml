@@ -7,8 +7,8 @@
 
 name_zh: 黄允
 name_en: Yun Huang
-title_zh: 博士研究生
-title_en: Ph.D. Student
+title_zh: 博士候选人
+title_en: Ph.D. Candidate
 affiliation_zh: 南京大学 政府管理学院
 affiliation_en: School of Government, Nanjing University
 photo: assets/img/photo.jpg
@@ -33,7 +33,7 @@ links:
 
 # 个人简介（首页第一段，第三人称、3-5 句，参考何国俊/王绍达的写法）
 bio_zh: |
-  黄允，南京大学政府管理学院应急管理专业博士研究生（2025 年入学），师从张海波教授。
+  黄允，南京大学政府管理学院应急管理专业博士候选人（2025 年入学），师从张海波教授。
   本科毕业于华侨大学经济与金融学院金融学专业（2021 年），硕士毕业于华侨大学政治与公共管理学院行政管理专业（2024 年），师从周碧华教授。
   研究兴趣集中在政策扩散、产业政策、人工智能与公共治理、应急管理、自然灾害与气候变化，
   主要采用因果推断（DID、RDD 等）、基于大语言模型的政策文本分析以及机器学习方法
@@ -43,8 +43,8 @@ bio_zh: |
 
 # 英文简介（英文页用；可自行把 "Huang" 改成 he/she 等称呼）
 bio_en: |
-  Yun Huang is a Ph.D. student in Emergency Management at the School of Government,
-  Nanjing University (since 2025), advised by Prof. Haibo Zhang. At Huaqiao University, Huang earned
+  Yun Huang is a Ph.D. candidate in Emergency Management at the School of Government,
+  Nanjing University. Huang entered the program in 2025 and is advised by Prof. Haibo Zhang. At Huaqiao University, Huang earned
   a bachelor's degree in Finance from the School of Economics and Finance in 2021 and
   a master's degree in Public Administration from the School of Political Science and
   Public Administration in 2024 under the supervision of Prof. Bihua Zhou. Huang's research focuses on policy diffusion, industrial policy,

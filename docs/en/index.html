@@ -13,37 +13,52 @@
 <link rel="alternate" hreflang="zh-CN" href="https://brucewong0312.github.io/">
 <link rel="alternate" hreflang="en" href="https://brucewong0312.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://brucewong0312.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4e89'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3E黄%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="../assets/img/nju-emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
 <nav class="nav" aria-label="Site navigation">
   <div class="wrap nav-inner">
-    <a class="nav-name" href="#top">Yun Huang</a>
-    <ul class="nav-links">
+    <a class="nav-name" href="#top" aria-label="Yun Huang · Nanjing University emblem · 诚朴雄伟　励学敦行">
+<img src="../assets/img/nju-emblem.svg" width="38" height="48" alt="Nanjing University emblem">      <span lang="zh-CN">诚朴雄伟　励学敦行</span>
+    </a>
+    <button class="nav-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="nav-links" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
-<li><a href="#education">Education</a></li><li><a href="#publications">Publications</a></li><li><a href="#talks">Talks</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li>      <li class="nav-lang"><a href="../" hreflang="zh-CN">中文</a></li>
-    </ul>
+<li><a href="#education">Education</a></li><li><a href="#publications">Publications</a></li><li><a href="#talks">Talks</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li>    </ul>
+    <a class="nav-lang" href="../" hreflang="zh-CN">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      中文
+    </a>
   </div>
 </nav>
 
-<main class="wrap" id="top">
+<main id="top">
 
   <!-- ===== 1. Header ===== -->
   <header class="hero">
-    <div class="hero-text">
-      <h1 class="name">Yun Huang<span class="name-sub">黄允</span></h1>
-      <p class="role">Ph.D. Candidate, School of Government, Nanjing University</p>
-      <p class="role-sub">博士候选人 · 南京大学 政府管理学院</p>
-      <p class="contact">
-        <a href="mailto:yunhuang@smail.nju.edu.cn">yunhuang@smail.nju.edu.cn</a>
-      </p>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <h1 class="name">Yun Huang<span class="name-sub">黄允</span></h1>
+        <p class="role">Ph.D. Candidate, School of Government, Nanjing University</p>
+        <p class="role-sub" lang="zh-CN">博士候选人 · 南京大学 政府管理学院</p>
+        <p class="contact">
+          <a href="mailto:yunhuang@smail.nju.edu.cn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="1.7"/><path d="m3 6 9 7 9-7"/></svg>
+            yunhuang@smail.nju.edu.cn
+          </a>
+        </p>
+      </div>
+      <figure class="hero-photo">
+        <img src="../assets/img/photo.jpg" alt="Photo of Yun Huang" width="176" height="220">
+      </figure>
     </div>
-    <figure class="hero-photo">
-      <img src="../assets/img/photo.jpg" alt="Photo of Yun Huang" width="160" height="200">
-    </figure>
   </header>
+
+  <div class="wrap">
 
   <!-- ===== 2. 简介 + 研究兴趣 ===== -->
   <section id="about" class="section">
@@ -219,19 +234,40 @@
       </li>
     </ul>
   </section>
-
+  </div>
 </main>
 
 <footer class="wrap foot">
   <span>© 2026 Yun Huang</span>
   <span class="sep">·</span>
-  <span>Last updated 2026-12-15</span>
+  <span>Last updated 2026-12-28</span>
 <span class="sep">·</span><a href="https://github.com/BruceWong0312/BruceWong0312.github.io" target="_blank" rel="noopener">Source</a>  <span id="busuanzi_container_site_pv" class="visits"><span class="sep">·</span>Visits <span id="busuanzi_value_site_pv"></span></span>
   <span id="busuanzi_container_site_uv" class="visits"><span class="sep">·</span>Visitors <span id="busuanzi_value_site_uv"></span></span>
 </footer>
 
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
+/* 小屏导航：无脚本时保留可折行的链接。 */
+const nav = document.querySelector('.nav');
+const toggle = nav.querySelector('.nav-toggle');
+toggle.hidden = false;
+toggle.addEventListener('click', () => {
+  toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+});
+function closeNav() { toggle.setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => {
+  if (!nav.contains(e.target) || e.target.closest('a')) closeNav();
+});
+nav.addEventListener('focusout', e => {
+  if (!nav.contains(e.relatedTarget)) closeNav();
+});
+nav.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    closeNav();
+    toggle.focus();
+  }
+});
+
 /* 摘要折叠：点击 [摘要]/[Abstract] 展开或收起，无依赖 */
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('[data-toggle]');

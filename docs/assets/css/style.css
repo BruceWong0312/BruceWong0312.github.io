@@ -1,211 +1,196 @@
-/* =====================================================================
-   style.css — 黄允个人主页 · 唯一样式表
-   想换颜色 / 字号 / 版心宽度：只改下面 :root 里的变量即可。
-   ===================================================================== */
-
+/* 中英文个人学术主页 · 校徽紫、纸白与宋体标题。 */
 :root {
-  /* 颜色 */
-  --bg: #ffffff;
-  --text: #1f2328;
-  --muted: #6b7280;
-  --link: #1d4e89;
-  --link-hover: #0b3a6b;
-  --rule: #e5e7eb;
-  --rule-strong: #1f2328;
-  --tag-bg: #f3f4f6;
-  --tag-text: #374151;
-
-  /* 字体：全部走本机字体栈，不加载外链 */
-  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Times New Roman", Georgia, serif;
-  --font-sans: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  /* 尺寸 */
-  --wrap: 760px;
-  --pad: 24px;
-  --fs: 16px;
-  --lh: 1.75;
+  --nju: #6a005f;
+  --ink: #281f2b;
+  --text: #322e35;
+  --muted: #665f6b;
+  --link: #760562;
+  --rule: #e4dae1;
+  --tint: #f8f2f6;
+  --paper: #fcf9fb;
+  --serif: Georgia, "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "SimSun", serif;
+  --sans: "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --wrap: 960px;
+  --pad: 32px;
+  --bar: 76px;
 }
 
-/* ---------- 基础 ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: var(--fs);
-  line-height: var(--lh);
-  font-feature-settings: "kern", "liga";
-  text-rendering: optimizeLegibility;
-}
-a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
-a:hover, a:focus-visible { color: var(--link-hover); text-decoration: underline; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
-em { font-style: italic; }
-strong { font-weight: 700; }
-ul, ol { margin: 0; padding: 0; }
-li { list-style: none; }
-img { max-width: 100%; height: auto; display: block; }
+html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font: 16px/1.8 var(--sans); }
+::selection { background: #edd4e6; color: var(--ink); }
+a { color: var(--link); text-decoration: none; text-underline-offset: .24em; }
+a:hover, a:focus-visible, .pub-abs-btn:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--nju); outline-offset: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.muted, .note, .sep { color: var(--muted); }
+.sep { margin-inline: .5em; }
+.note { font-size: .92rem; }
 
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
-.muted { color: var(--muted); }
-.sep { color: var(--muted); margin: 0 .5em; }
+/* 沿用校徽原色做通栏，校训与盾徽一起回到页首。 */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--nju); color: white; }
+.nav-inner, .nav-name, .nav-links, .nav-lang, .nav-links a { display: flex; align-items: center; }
+.nav-inner { min-height: var(--bar); gap: 24px; }
+.nav a { color: inherit; white-space: nowrap; }
+.nav-links a, .nav-lang { min-height: 44px; }
+.nav :focus-visible { outline-color: white; outline-offset: 2px; }
+.nav-name { min-height: var(--bar); gap: 14px; margin-right: auto; font: 20px/1.3 "Kaiti SC", STKaiti, KaiTi, var(--serif); letter-spacing: .09em; }
+.nav-name img { width: 39px; filter: brightness(0) invert(1); }
+.nav-name:hover { text-decoration: none; }
+.nav .nav-name:focus-visible { outline-offset: -2px; }
+.nav-links { gap: clamp(18px, 2vw, 29px); }
+.nav-links a, .nav-lang { font-size: 15px; text-underline-offset: 7px; }
+html[lang="en"] .nav-links { gap: 18px; }
+.nav-lang { gap: 7px; }
+.nav-lang::before { content: ""; height: 16px; border-left: 1px solid #ffffff66; margin-right: 14px; }
+.nav-toggle { display: none; }
 
-/* ---------- 顶部导航 ---------- */
-.nav {
-  position: sticky; top: 0; z-index: 10;
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: saturate(180%) blur(8px);
-  -webkit-backdrop-filter: saturate(180%) blur(8px);
-  border-bottom: 1px solid var(--rule);
+/* 首屏：姓名和照片保留在版心，淡色校园线稿落在下沿。 */
+.hero { position: relative; isolation: isolate; background: var(--paper); border-bottom: 1px solid var(--rule); overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; bottom: 0;
+  left: calc(50% + 120px); transform: translateX(-50%);
+  width: min(710px, 70vw); aspect-ratio: 800 / 250;
+  background: url(../img/campus.svg) center bottom / contain no-repeat;
+  mask-image: linear-gradient(to right, transparent 16%, #000 41%);
+  opacity: .25;
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 52px; gap: 16px; }
-.nav-name { font-family: var(--font-serif); font-weight: 600; font-size: 17px; letter-spacing: .08em; color: var(--text); white-space: nowrap; }
-.nav-name:hover { text-decoration: none; color: var(--link); }
-.nav-links { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
-.nav-links::-webkit-scrollbar { display: none; }
-.nav-links a { font-size: 14px; color: var(--muted); white-space: nowrap; letter-spacing: .02em; }
-.nav-links a:hover { color: var(--link); text-decoration: none; }
+.hero-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: 44px; }
+.hero-text { min-width: 0; }
+.name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 19px; margin: 0 0 17px; color: var(--ink); font: 600 52px/1.24 var(--serif); letter-spacing: .08em; }
+.name-sub { font-size: 28px; font-weight: 400; color: var(--nju); letter-spacing: .015em; }
+html[lang="en"] .name { letter-spacing: -.025em; font-size: 46px; }
+html[lang="en"] .name-sub { letter-spacing: .1em; }
+.role { margin: 0; font-size: 18px; font-weight: 500; color: var(--ink); }
+.role-sub { margin: 2px 0 0; color: var(--muted); font: 16px/1.65 var(--serif); }
+.contact { margin: 14px 0 0; display: flex; align-items: center; flex-wrap: wrap; }
+.contact a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; overflow-wrap: anywhere; }
+.contact svg { flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 15px; }
+.links a { text-decoration: underline; }
+.hero-photo { flex: none; margin: 0; padding: 6px; border: 1px solid #d9ccd5; background: white; box-shadow: 0 5px 16px #4514380e; }
+.hero-photo img { width: 176px; aspect-ratio: 4 / 5; object-fit: cover; }
+.hero-photo.is-placeholder { border-style: dashed; }
 
-/* ---------- Header ---------- */
-.hero {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 32px;
-  padding: 56px 0 40px;
-  border-bottom: 1px solid var(--rule-strong);
-}
-.hero-text { flex: 1 1 auto; min-width: 0; }
-.name {
-  font-family: var(--font-serif);
-  font-size: 34px; font-weight: 600; letter-spacing: .06em;
-  line-height: 1.2; margin: 0 0 10px;
-}
-.name-sub { display: block; font-size: 16px; font-weight: 400; letter-spacing: .12em; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); text-transform: uppercase; }
-[lang="en"] .name-sub { text-transform: none; letter-spacing: .3em; font-size: 17px; }
-.role { margin: 0 0 2px; font-size: 17px; }
-.role-sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
-.contact { margin: 0 0 8px; font-size: 15px; }
-.links { margin: 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.links a { position: relative; }
-.links a::before { content: "→ "; color: var(--muted); }
-
-.hero-photo { flex: 0 0 auto; margin: 6px 0 0; }
-.hero-photo img {
-  width: 160px; height: 200px; object-fit: cover;
-  border-radius: 4px;
-  border: 1px solid var(--rule);
-}
-.hero-photo.is-placeholder img { border-style: dashed; }
-
-/* ---------- 板块 ---------- */
-.section { padding: 40px 0 8px; scroll-margin-top: 64px; }
-.section + .section { border-top: 1px solid var(--rule); }
-h2 {
-  display: flex; align-items: baseline; gap: 12px;
-  margin: 0 0 20px;
-  font-family: var(--font-serif);
-  font-size: 22px; font-weight: 600; letter-spacing: .06em; line-height: 1.3;
-}
-h2 .en {
-  font-family: var(--font-sans); font-weight: 400; font-size: 12px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
-}
-h3 {
-  margin: 26px 0 12px;
-  font-size: 14px; font-weight: 600; letter-spacing: .1em; color: var(--muted);
-}
+/* 单栏正文、双语书眉 */
+.section { padding-top: 42px; }
+h2 { display: flex; align-items: center; gap: 14px; color: var(--nju); font: 600 26px/1.35 var(--serif); letter-spacing: .04em; margin: 0 0 20px; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); margin-left: 5px; }
+h2 .en { color: #80657b; text-transform: uppercase; font: 400 13px/1.4 var(--serif); letter-spacing: .13em; padding-top: .36em; }
+html[lang="en"] h2 { letter-spacing: 0; }
+html[lang="en"] h2 .en { font-size: 15px; }
+h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 24px 0 9px; }
 .section h2 + h3 { margin-top: 0; }
+.bio { margin: 0 0 14px; line-height: 1.95; text-wrap: pretty; }
+html[lang="en"] .bio { font: 18px/1.75 var(--serif); }
+.interests, .skill-row { display: grid; grid-template-columns: 7.5em 1fr; align-items: baseline; gap: 10px; }
+.interests { margin-top: 21px; grid-template-columns: auto 1fr; gap: 18px; }
+.skill-row { padding-block: 9px; }
+.label { font-size: 15px; font-weight: 600; color: var(--nju); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { font-size: 14px; padding: 4px 8px; line-height: 1.55; color: #593651; background: var(--tint); border-radius: 3px; }
+html[lang="en"] .skill-row { grid-template-columns: 12.5em 1fr; }
 
-.bio { margin: 0 0 14px; text-align: left; }
-.label { display: inline-block; font-size: 13px; letter-spacing: .1em; color: var(--muted); margin-right: 10px; }
-.note { color: var(--muted); font-size: 14.5px; }
-
-/* 标签 */
-.interests { margin-top: 18px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 0; }
-.tags { display: inline-flex; flex-wrap: wrap; gap: 6px 8px; }
-.tags li {
-  font-size: 13.5px; line-height: 1.4;
-  padding: 3px 10px; border-radius: 3px;
-  background: var(--tag-bg); color: var(--tag-text);
-}
-
-/* 时间线（教育 / 会议 / 项目 / 培训） */
-.timeline li { display: grid; grid-template-columns: 118px 1fr; gap: 0 16px; padding: 7px 0; }
-.timeline .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
+/* 教育、会议、项目与培训 */
+.timeline li { display: grid; grid-template-columns: 146px 1fr; column-gap: 18px; padding-block: 11px; }
+.timeline li:first-child { padding-top: 0; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li + li { border-top: 1px solid #f1edf0; }
+.timeline .when { color: var(--nju); font: 15px/1.9 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 .timeline .what { min-width: 0; }
-.badge {
-  display: inline-block; font-size: 12px; line-height: 1.4; padding: 1px 7px; margin-right: 6px;
-  border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); vertical-align: 1px;
-}
+.badge { display: inline-block; border: 1px solid #dac5d5; color: var(--nju); padding: 1px 6px; margin-right: 8px; border-radius: 2px; font-size: 13px; line-height: 1.45; vertical-align: 1px; }
 
-/* 论文：三行结构 —— 题目 / 作者 / 期刊·年卷页 + 小字链接 */
-.pub-note { margin: -6px 0 14px; font-size: 13px; color: var(--muted); }
-.pubs { counter-reset: pub; }
-.pubs li { position: relative; padding: 10px 0 10px 28px; }
-.pubs:not(.pubs-plain) li::before {
-  counter-increment: pub; content: counter(pub) ".";
-  position: absolute; left: 0; top: 10px;
-  color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums;
-}
-.pubs li + li { border-top: 1px dashed var(--rule); }
-.pub-title { display: block; font-weight: 600; line-height: 1.55; }
-a.pub-title { color: var(--text); }
-a.pub-title:hover { color: var(--link); }
-.pub-authors { display: block; font-size: 15px; margin-top: 2px; }
-.pub-venue { display: block; font-size: 15px; color: var(--text); }
-.pub-extra { display: inline-block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-.pub-links { display: inline-block; font-size: 13px; margin-top: 2px; margin-left: 6px; }
-.pub-links a { margin-right: 8px; }
+/* 论文题目 / 作者 / 期刊与链接 */
+.pub-note { color: var(--muted); font-size: 14px; margin: -8px 0 10px; }
+.pubs li { position: relative; padding: 4px 0 8px 36px; }
+.pubs:not(.pubs-plain) { counter-reset: pub; }
+.pubs:not(.pubs-plain) li::before { counter-increment: pub; content: counter(pub, decimal-leading-zero); position: absolute; left: 0; color: var(--nju); font: 16px/1.85 var(--serif); }
+.pubs li + li { border-top: 1px solid var(--rule); padding-top: 19px; }
 .pubs-plain li { padding-left: 0; }
+.pub-title { display: block; text-wrap: balance; color: var(--ink); font: 600 19px/1.55 var(--serif); }
+a.pub-title:hover, a.pub-title:focus-visible { color: var(--nju); }
+.pub-authors, .pub-venue { display: block; font-size: 15px; }
+.pub-authors { margin-top: 4px; }
+.pub-venue { font-family: var(--serif); font-size: 16px; }
+.pub-extra { display: inline-block; font-size: 14px; color: var(--muted); margin-right: 14px; }
+.pub-links { display: inline-flex; align-items: baseline; gap: 14px; font-size: 14px; color: var(--link); }
+.pub-links a, .pub-abs-btn { line-height: 44px; }
+.pub-abs-btn { text-underline-offset: .24em; }
+.pub-abs-btn.is-open { font-weight: 600; }
+.pub-abstract { border-left: 2px solid var(--nju); background: var(--paper); padding: 13px 18px; font: 16px/1.75 var(--serif); margin-block: 4px 16px; }
 
-/* 能力 */
-.skill-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 0; padding: 6px 0; }
-.skill-row .label { flex: 0 0 118px; margin-right: 0; }
-[lang="en"] .skill-row .label { flex-basis: 175px; }
-[lang="en"] .timeline li { grid-template-columns: 132px 1fr; }
-
-/* 语言切换（导航最右） */
-.nav-lang { border-left: 1px solid var(--rule); padding-left: 16px; }
-.nav-lang a { color: var(--link); }
-
-/* 论文摘要折叠：按钮做成与 [PDF] 同款的小链接 */
-.pub-abs-btn {
-  background: none; border: 0; padding: 0; margin-right: 8px;
-  font: inherit; font-size: 13px; color: var(--link); cursor: pointer;
-}
-.pub-abs-btn:hover, .pub-abs-btn:focus-visible { color: var(--link-hover); text-decoration: underline; }
-.pub-abs-btn.is-open { color: var(--muted); }
-.pub-abstract {
-  margin: 8px 0 2px; padding: 8px 14px;
-  border-left: 2px solid var(--rule);
-  font-size: 14px; line-height: 1.7; color: var(--tag-text);
-}
-.pub-abstract[hidden] { display: none; }
-
-/* 访问计数：默认隐藏，不蒜子脚本加载成功后自行显示；加载失败则页面无痕迹 */
 .visits { display: none; }
+.foot { margin-block: 54px 38px; font-size: 13px; color: var(--muted); }
+.foot::before { content: ""; display: block; height: 2px; background: var(--nju); margin-bottom: 20px; }
 
-/* 页脚 */
-.foot {
-  margin-top: 48px; padding-top: 20px; padding-bottom: 56px;
-  border-top: 1px solid var(--rule-strong);
-  font-size: 13px; color: var(--muted);
+@media (max-width: 900px) {
+  :root { --bar: 66px; --pad: 24px; }
+  .nav:has(.nav-toggle[hidden]) { position: static; }
+  .nav-inner { flex-wrap: wrap; gap: 0 14px; }
+  .nav-name { gap: 10px; font-size: 18px; }
+  .nav-name img { width: 33px; }
+  .nav-lang::before { display: none; }
+  .nav-toggle:not([hidden]) { display: grid; place-items: center; width: 44px; height: 44px; order: 2; margin-right: -10px; }
+  .nav-links { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding-block: 6px 12px; border-top: 1px solid #ffffff40; }
+  html[lang="en"] .nav-links { gap: 0; }
+  .nav-links a { justify-content: center; }
+  .nav-toggle:not([hidden])[aria-expanded="false"] + .nav-links { display: none; }
+  .hero-photo img { width: 148px; }
+  .hero::before { opacity: .19; }
+  .hero-inner { gap: 24px; padding-block: 36px; }
+  .role { font-size: 17px; }
+  .interests { grid-template-columns: 1fr; gap: 9px; }
 }
-
-/* ---------- 响应式 ---------- */
-@media (max-width: 640px) {
-  :root { --pad: 18px; --fs: 15.5px; }
-  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 20px; padding: 32px 0 28px; }
-  .hero-photo img { width: 120px; height: 150px; }
-  .name { font-size: 28px; }
-  .timeline li { grid-template-columns: 1fr; gap: 2px; }
-  .timeline .when { font-size: 13px; }
-  .skill-row .label { flex-basis: 100%; }
-  .section { padding-top: 30px; }
+@media (max-width: 650px) {
+  :root { --pad: 20px; --bar: 62px; }
+  .nav-inner { gap: 0 8px; }
+  .nav-name { font-size: clamp(14px, 4.1vw, 18px); letter-spacing: .045em; gap: 8px; }
+  .nav-name img { width: 30px; }
+  .nav-links a, .nav-lang { font-size: 14px; }
+  .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 12px 10px; padding-block: 28px 19px; }
+  .hero::before { width: 430px; left: 86%; opacity: .16; }
+  .hero-text { display: contents; }
+  .name { grid-column: 1; display: block; align-self: end; font-size: 36px; margin: 0; }
+  .name-sub { display: block; font-size: 21px; margin-top: 4px; }
+  html[lang="en"] .name { font-size: clamp(25px, 7.2vw, 33px); }
+  .hero-photo { grid-column: 2; grid-row: 1 / 3; padding: 4px; }
+  .hero-photo img { width: clamp(88px, 25vw, 125px); }
+  .role { font-size: 16px; line-height: 1.65; text-wrap: balance; align-self: start; }
+  .role-sep { display: none; }
+  .affiliation { display: block; }
+  .role-sub, .contact, .links { grid-column: 1 / -1; margin: 0; }
+  .role-sub { font-size: 15px; text-wrap: pretty; }
+  .contact { font-size: 15px; margin-top: -7px; }
+  .section { padding-top: 32px; }
+  h2 { gap: 10px; margin-bottom: 16px; font-size: 23px; }
+  h2 .en { font-size: 12px; letter-spacing: .09em; }
+  html[lang="en"] h2 .en { font-size: 13px; }
+  .timeline li, .skill-row, html[lang="en"] .skill-row { grid-template-columns: 1fr; gap: 5px; }
+  .timeline .when { font-size: 14px; }
+  .pubs li { padding-left: 28px; }
+  .pub-title { font-size: 18px; }
+  .pub-abstract { margin-left: -28px; }
+  .foot { margin-block: 38px 24px; }
 }
-
+@media (max-width: 370px) {
+  :root { --pad: 16px; }
+  .nav-lang svg { display: none; }
+  .nav-links { grid-template-columns: 1fr 1fr; }
+  .name, .hero-photo { grid-row: 1; }
+  .role { grid-column: 1 / -1; }
+  .role-sep, .affiliation { display: inline; }
+  h2 { flex-wrap: wrap; }
+}
 @media print {
-  .nav { display: none; }
-  a { color: var(--text); }
-  .section { break-inside: avoid; }
+  .nav, .hero::before, .visits { display: none !important; }
+  .hero { background: white; }
+  .hero-inner { padding-block: 12px; }
+  .hero-photo { box-shadow: none; }
+  .hero-photo img { width: 115px; }
+  .section { padding-top: 20px; }
+  h2, h3 { break-after: avoid; }
+  .timeline li, .pubs li { break-inside: avoid; }
 }

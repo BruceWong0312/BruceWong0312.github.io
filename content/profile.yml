@@ -13,6 +13,12 @@ affiliation_zh: 南京大学 政府管理学院
 affiliation_en: School of Government, Nanjing University
 photo: assets/img/photo.jpg
 
+# 个人主页的校徽与校训，中英文页共用
+emblem: assets/img/nju-emblem.svg
+emblem_alt: 南京大学校徽
+emblem_alt_en: Nanjing University emblem
+motto: 诚朴雄伟　励学敦行
+
 # 联系方式（公开网页上只放邮箱，不放手机号）
 email: yunhuang@smail.nju.edu.cn
 email_alt: ""                      # 留空则不显示（私人邮箱不公开）

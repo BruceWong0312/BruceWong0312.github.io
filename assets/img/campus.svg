@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 250" fill="none" stroke="#713664" stroke-linejoin="round" stroke-linecap="round">
+  <!-- 鼓楼校园意象：以北大楼的钟亭、歇山顶和拱窗为线稿母题。 -->
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".36" stop-color="white"/>
+      <stop offset=".74" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><rect width="800" height="250" fill="url(#edge)" stroke="none"/></mask>
+    <pattern id="tiles" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 0v6M2 0v6M2 5h3" stroke-width=".55"/>
+    </pattern>
+    <pattern id="brick" width="18" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 1h18M0 5h18M4 1v4M13 5v4" stroke-width=".5"/>
+    </pattern>
+    <g id="pane" stroke-width=".85">
+      <path d="M0 30V4Q8-3 16 4v26ZM-2 4Q8-5 18 4M-2 31h20v2H-2z"/>
+      <path d="M2 29V5q6-5 12 0v24zM2 9h12M2 19h12M6 4v25M10 4v25"/>
+    </g>
+    <g id="bay">
+      <path d="M-5 0v93M-3 0v93M-2 1h19M-2 3h19" stroke-width=".75"/>
+      <use xlink:href="#pane" y="7"/><use xlink:href="#pane" y="51"/>
+    </g>
+    <g id="wing">
+      <path d="M126 149H355V250H126Z" fill="url(#brick)" fill-opacity=".55"/>
+      <use xlink:href="#bay" x="137" y="152"/><use xlink:href="#bay" x="164" y="152"/>
+      <use xlink:href="#bay" x="191" y="152"/><use xlink:href="#bay" x="218" y="152"/>
+      <use xlink:href="#bay" x="245" y="152"/><use xlink:href="#bay" x="272" y="152"/>
+      <use xlink:href="#bay" x="299" y="152"/><use xlink:href="#bay" x="326" y="152"/>
+      <path d="M122 149h229M124 152h227M126 195h225M126 198h225M119 240h232M119 243h232"/>
+      <path d="M157 88Q146 124 91 132Q128 147 191 147H353V88Z" fill="url(#tiles)"/>
+      <path d="M91 132q29 18 97 18h163M90 130q34 13 101 13h160M98 133q48-4 63-44M119 138q29-9 44-49M143 142l22-53M159 143l8-54M179 143l-7-54M203 143l-24-54M240 143l-53-54"/>
+      <path d="M151 77q-1 9 17 8h184v4H158l-8-5-2-8 4 1 4 5 7 1h189" stroke-width="1.6"/>
+      <path d="M172 117v-6h7v6m-12 9 8-10 9 10m-14-3v9h11v-9M173 122v10m5-10v10"/>
+      <path d="M133 152l-10-7M161 152l-8-7M188 152l-7-7M215 152l-6-7M242 152l-5-7M269 152l-3-7M296 152v-7M323 152v-7"/>
+    </g>
+    <g id="entry">
+      <path d="M348 250V115h52v135" stroke="none" fill="#fcf9fb"/>
+      <path d="M348 250V115h52v135" stroke="none" fill="url(#brick)" fill-opacity=".6"/>
+      <path d="M348 250V115M341 114h59M342 118h58M345 122h55M353 122v128M356 122v128M347 173h53M347 177h53M347 181h53M347 233h27M347 237h27"/>
+      <use xlink:href="#pane" x="363" y="131"/><use xlink:href="#pane" x="363" y="192"/>
+      <path d="M378 238v-28q0-22 22-22M382 238v-28q0-18 18-18M386 238v-28q0-14 14-14M386 211h14M386 215h14M391 215v23M395 215v23M372 239h28M368 243h32M364 247h36" stroke-width="1.35"/>
+      <path d="M375 70q-7 28-56 34 16 10 81 10V70" fill="#fcf9fb"/>
+      <path d="M375 70q-7 28-56 34 16 10 81 10V70" fill="url(#tiles)"/>
+      <path d="M375 70q-5 26-44 36M379 70q-8 26-30 39M383 71l-12 40M312 99q15 12 88 12M315 102q14 15 85 15" stroke-width="1.4"/>
+      <path d="M373 70h27M374 67h26M378 67V39h22M381 66V41M386 66V41M393 66V41M397 66V41M376 62h24M376 45h24M374 38h26"/>
+      <path d="M400 14q-12 17-38 20 8 6 38 6M400 18q-9 14-25 17M400 22l-13 14M400 26l-5 10M361 32q12 5 39 5" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <g mask="url(#fade)">
+    <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(800 0) scale(-1 1)"/>
+    <use xlink:href="#entry"/><use xlink:href="#entry" transform="translate(800 0) scale(-1 1)"/>
+    <path d="M400 14V3m-3 10h6m-5-4h4M400 38v29M400 70v42M400 214v24"/>
+    <circle cx="400" cy="147" r="15"/><circle cx="400" cy="147" r="12.5"/>
+    <path d="M400 136v11l6 4M400 157v2m-10-12h-2m22 0h2" stroke-width="1.8"/>
+    <path d="M0 249h800M7 245h342m102 0h340M36 240h65m608 0h60"/>
+  </g>
+</svg>
